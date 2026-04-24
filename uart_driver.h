@@ -34,6 +34,25 @@ typedef struct {
 } UART_t;
 
 #define TXFF_MASK (1 << 5)
+#define RXFE_MASK (1 << 4)
+#define BUSY_MASK (1 << 3)
 #define FEN_MASK (1 << 4)
+#define UART_EN_MASK (1 << 0)
+#define TXE_MASK (1 << 8)
+#define RXE_MASK (1 << 9)
+
+void UART_transmit_byte(UART_t *port, uint8_t byte);
+void UART_transmit_bytes(UART_t *port, uint8_t * byte, int length);
+void UART_receive_byte(UART_t *port);
+void UART_receive_bytes(UART_t *port, uint32_t length);
+void UART_LCR_FEN(UART_t *port, bool enabled);
+void UART_enable(UART_t *port);
+void UART_disable(UART_t *port);
+void UART_init(UART_t *port, uint32_t baud, uint32_t sys_clk);
+bool UART_available(void);   // data in buffer?
+uint8_t UART_read(void);     // get next byte
+void UART_flush_rx(UART_t *port);
+void UART_flush_tx(UART_t *port);
+void UART_configure_pins(void);
 
 #endif
